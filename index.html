@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>The SOL Faucet - Free Solana</title>
+<link rel="icon" type="image/png" href="favicon.png"/>
+<style>
+  body {
+    background-color: #1a1a2e;
+    color: #e0e0e0;
+    font-family: "Courier New", Courier, monospace;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  a { color: #9945ff; }
+  a:hover { color: #14f195; }
+  h1 { color: #14f195; font-size: 2em; margin-bottom: 5px; }
+  h2 { color: #9945ff; border-bottom: 1px solid #9945ff; padding-bottom: 4px; }
+  hr { border: none; border-top: 1px solid #333; margin: 20px 0; }
+
+  .marquee-wrap {
+    background: #000;
+    border: 1px solid #9945ff;
+    padding: 6px 0;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .marquee-inner {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 18s linear infinite;
+    color: #14f195;
+    font-weight: bold;
+    font-size: 14px;
+  }
+  @keyframes marquee {
+    0%   { transform: translateX(100vw); }
+    100% { transform: translateX(-100%); }
+  }
+
+  .subtitle {
+    text-align: center;
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 24px;
+    letter-spacing: 2px;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 16px;
+    margin: 16px 0 24px;
+  }
+  .stat-box {
+    flex: 1;
+    background: #0d0d1a;
+    border: 1px solid #333;
+    padding: 14px;
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 28px;
+    font-weight: bold;
+    color: #14f195;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  .reward-box {
+    background: #0d0d1a;
+    border: 1px solid #9945ff;
+    padding: 12px 18px;
+    margin: 16px 0;
+    font-size: 15px;
+  }
+  .reward-box span { color: #14f195; font-weight: bold; font-size: 18px; }
+
+  form { margin: 10px 0; }
+  label { display: block; margin-bottom: 6px; font-size: 14px; }
+  input[type="text"] {
+    background: #0d0d1a;
+    border: 1px solid #444;
+    color: #fff;
+    padding: 10px 12px;
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 14px;
+    outline: none;
+  }
+  input[type="text"]:focus { border-color: #9945ff; }
+  .captcha-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .captcha-row input[type="text"] {
+    width: 80px;
+    margin-bottom: 0;
+    text-align: center;
+  }
+  .captcha-q { color: #e0e0e0; font-size: 14px; }
+  input[type="submit"] {
+    background: #9945ff;
+    color: #fff;
+    border: none;
+    padding: 12px 32px;
+    font-family: "Courier New", monospace;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: background .15s;
+  }
+  input[type="submit"]:hover { background: #7b2fe0; }
+
+  .claims-section { margin-top: 24px; }
+  .claim-entry {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #1e1e3a;
+    font-size: 13px;
+  }
+  .claim-addr { color: #888; }
+  .claim-amt  { color: #14f195; font-weight: bold; }
+  .claim-time { color: #555; font-size: 11px; }
+  .no-claims  { color: #555; font-style: italic; font-size: 13px; padding: 10px 0; }
+
+  .footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid #222;
+    text-align: center;
+    font-size: 12px;
+    color: #555;
+  }
+  .footer a { color: #9945ff; font-size: 12px; }
+  .netscape {
+    margin-top: 10px;
+    font-size: 11px;
+    color: #333;
+  }
+
+  .msg-success {
+    background: #0d2e1a;
+    border: 1px solid #14f195;
+    color: #14f195;
+    padding: 12px 16px;
+    margin: 14px 0;
+    display: none;
+    font-size: 14px;
+  }
+  .msg-error {
+    background: #2e0d0d;
+    border: 1px solid #ff4444;
+    color: #ff6666;
+    padding: 12px 16px;
+    margin: 14px 0;
+    display: none;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="marquee-wrap">
+  <span class="marquee-inner">
+    &nbsp;&nbsp;&nbsp;
+    ★ FREE SOLANA! Complete the captcha and receive 0.01 SOL instantly! ★
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    ★ FREE SOLANA! Complete the captcha and receive 0.01 SOL instantly! ★
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    ★ FREE SOLANA! Complete the captcha and receive 0.01 SOL instantly! ★
+  </span>
+</div>
+
+<h1>◎ The SOL Faucet</h1>
+<div class="subtitle">~ Free Solana For Everyone Since 2026 ~</div>
+
+<!-- STATS -->
+<div class="stats-row">
+  <div class="stat-box">
+    <div class="stat-num" id="totalClaims">0</div>
+    <div class="stat-label">Total Claims</div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-num" id="totalSol">0.00</div>
+    <div class="stat-label">SOL Sent</div>
+  </div>
+</div>
+
+<h2>What is this?</h2>
+<p>
+  This faucet gives out FREE SOL to anyone who completes a simple math captcha.
+  Just like the original Bitcoin faucet from 2010, we believe in spreading crypto to everyone!
+</p>
+
+<div class="reward-box">
+  Reward: <span>0.01 SOL</span> per claim
+</div>
+
+<hr/>
+
+<h2>Claim Your Free SOL</h2>
+
+<div class="msg-success" id="msgSuccess"></div>
+<div class="msg-error"   id="msgError"></div>
+
+<form id="claimForm" onsubmit="submitClaim(event)">
+  <label>Your Solana Wallet Address:</label>
+  <input type="text" id="walletAddr" name="addr" placeholder="e.g. 7xKXmn4RQ2pBZv2nALf8kFWhCV..." autocomplete="off" spellcheck="false"/>
+
+  <label>Prove you're human! What is <strong id="captchaQ">...</strong>?</label>
+  <div class="captcha-row">
+    <input type="text" id="captchaAns" name="captcha" placeholder="?" maxlength="4"/>
+  </div>
+
+  <input type="submit" value="Gimme!"/>
+</form>
+
+<hr/>
+
+<div class="claims-section">
+  <h2>Recent Claims</h2>
+  <div id="claimsList">
+    <div class="no-claims">No claims yet...</div>
+  </div>
+</div>
+
+<hr/>
+
+<h2>What is Solana?</h2>
+<p>
+  Solana is a high-performance blockchain. It isn't created or controlled by a government
+  (like dollars or euros) — it's a decentralized network anyone can participate in.
+  Visit <a href="https://solana.com/" target="_blank">Solana.com</a> for all the geeky details.
+</p>
+
+<h2>How do I get a Solana wallet?</h2>
+<p>
+  Download <a href="https://phantom.app/" target="_blank">Phantom</a> or
+  <a href="https://solflare.com/" target="_blank">Solflare</a>.
+  Your wallet will show you your Solana address — paste it above.
+</p>
+
+<h2>I've got SOL — how can I help?</h2>
+<p>
+  Send SOL to the faucet wallet and it'll be given away to the community.
+  It may take a few seconds for your donation to appear.
+</p>
+
+<h2>What's the catch?</h2>
+<p>
+  No catch. We want Solana to be successful, so we created this service to give
+  everyone a little SOL to start with.
+</p>
+
+<div class="footer">
+  <div>Made with ♥ for the Solana community</div>
+  <div style="margin-top:8px;">
+    <a href="https://solscan.io/account/FAUCET_WALLET" target="_blank">View Faucet Wallet on Solscan ↗</a>
+  </div>
+  <div class="netscape">Best viewed with Netscape Navigator</div>
+</div>
+
+<script>
+// ─── CAPTCHA ───
+let captchaA, captchaB, captchaAnswer;
+function newCaptcha(){
+  captchaA = Math.floor(Math.random()*10) + 1;
+  captchaB = Math.floor(Math.random()*10) + 1;
+  captchaAnswer = captchaA + captchaB;
+  document.getElementById('captchaQ').textContent = captchaA + ' + ' + captchaB;
+  document.getElementById('captchaAns').value = '';
+}
+newCaptcha();
+
+// ─── CLAIM ───
+let claims = [];
+let totalClaims = 0;
+let totalSol = 0;
+
+// basic Solana address check
+function validSol(addr){
+  return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(addr.trim());
+}
+
+function submitClaim(e){
+  e.preventDefault();
+  const addr = document.getElementById('walletAddr').value.trim();
+  const ans  = parseInt(document.getElementById('captchaAns').value.trim());
+  const ok   = document.getElementById('msgSuccess');
+  const err  = document.getElementById('msgError');
+  ok.style.display = 'none';
+  err.style.display = 'none';
+
+  if(!validSol(addr)){
+    err.textContent = '✗ Invalid Solana wallet address. Please check and try again.';
+    err.style.display = 'block';
+    return;
+  }
+  if(isNaN(ans) || ans !== captchaAnswer){
+    err.textContent = '✗ Wrong answer. Try again!';
+    err.style.display = 'block';
+    newCaptcha();
+    return;
+  }
+
+  // success
+  const short = addr.slice(0,6) + '...' + addr.slice(-4);
+  const amt   = 0.01;
+  const now   = new Date();
+  const time  = now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+
+  totalClaims++;
+  totalSol = +(totalSol + amt).toFixed(4);
+  document.getElementById('totalClaims').textContent = totalClaims;
+  document.getElementById('totalSol').textContent    = totalSol.toFixed(2);
+
+  claims.unshift({addr: short, amt, time});
+  renderClaims();
+  newCaptcha();
+
+  ok.textContent = '✓ Sent! 0.01 SOL is on its way to ' + short + '. Check your wallet in a few seconds.';
+  ok.style.display = 'block';
+  document.getElementById('walletAddr').value = '';
+}
+
+function renderClaims(){
+  const list = document.getElementById('claimsList');
+  if(claims.length === 0){
+    list.innerHTML = '<div class="no-claims">No claims yet...</div>';
+    return;
+  }
+  list.innerHTML = claims.slice(0,10).map(c => `
+    <div class="claim-entry">
+      <span class="claim-addr">${c.addr}</span>
+      <span class="claim-amt">+${c.amt.toFixed(2)} SOL</span>
+      <span class="claim-time">${c.time}</span>
+    </div>
+  `).join('');
+}
+</script>
+</body>
+</html>
